@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">YOUR ACADEMIC ORGANISER</p>
+      <h1>Student Study Planner</h1>
+      <p class="subtitle">Keep your courses, tasks and deadlines in one place.</p>
+    </div>
+    <button id="resetDemo" class="button button-light" type="button">Reset demo data</button>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Task summary">
+      <article class="stat-card"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>To do</span><strong id="todoCount">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="doneCount">0</strong></article>
+      <article class="stat-card"><span>Overdue</span><strong id="overdueCount">0</strong></article>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ORGANISE</p><h2>My courses</h2></div>
+        </div>
+        <form id="courseForm" class="inline-form">
+          <label class="sr-only" for="courseName">Course name</label>
+          <input id="courseName" maxlength="50" placeholder="e.g. Software Engineering" required>
+          <button class="button" type="submit">Add course</button>
+        </form>
+        <ul id="courseList" class="course-list"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">PLAN YOUR WORK</p><h2 id="taskFormHeading">Add a task</h2></div>
+        </div>
+        <form id="taskForm" class="task-form">
+          <input id="taskId" type="hidden">
+          <label>Task title<input id="taskTitle" maxlength="90" placeholder="e.g. Prepare database assignment" required></label>
+          <div class="form-row">
+            <label>Course<select id="taskCourse"><option value="">No course selected</option></select></label>
+            <label>Due date<input id="taskDue" type="date" required></label>
+          </div>
+          <label>Priority
+            <select id="taskPriority">
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button class="button" type="submit" id="saveTask">Save task</button>
+            <button class="button button-light hidden" type="button" id="cancelEdit">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel task-panel">
+      <div class="panel-heading task-heading">
+        <div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2></div>
+        <select id="filterTasks" aria-label="Filter tasks">
+          <option value="all">All tasks</option>
+          <option value="open">To do</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <p id="emptyMessage" class="empty-message">No tasks yet. Add your first task above.</p>
+    </section>
+    <p class="footnote">Student project prototype · Data is saved locally in this browser.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
